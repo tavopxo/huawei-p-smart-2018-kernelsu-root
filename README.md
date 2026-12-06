@@ -1,12 +1,12 @@
 # Rooting the Huawei P Smart 2018 (FIG-LX1 "figo") with KernelSU
 
-On-device root for apps, no PC required, on LineageOS 16 (Android 9). The two things
-that normally stop you on this phone are that Magisk's boot patch doesn't work on it
-and `fastboot` flashing is broken. The way around both is a kernel with KernelSU
-compiled in, written to the `kernel` partition with `dd` from inside Android.
+On-device root for apps (no PC needed) on a Huawei P Smart 2018 running LineageOS 16
+(Android 9). I couldn't root it the usual way with Magisk, so I compiled KernelSU into
+the kernel and wrote it to the `kernel` partition with `dd` from inside Android. This is
+what I did, start to finish.
 
-Verified on this unit on 2026-12-06: the running kernel reports `CONFIG_KSU=y`, and an
-app on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
+Checked on my unit on 2026-12-06: the running kernel reports `CONFIG_KSU=y`, and an app
+on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 
 ## Device
 
@@ -21,13 +21,15 @@ app on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 Prerequisites: an unlocked bootloader and a Linux machine with the LineageOS `figo`
 kernel source and an AArch64 toolchain.
 
-## What doesn't work on this phone (and why this guide exists)
+## Why KernelSU and dd (what I ran into)
 
-- **Magisk.** The manager app installs, but the boot/ramdisk patch path isn't usable
-  on this device, so `/data/adb/magisk` never gets created and no root is granted.
-- **`fastboot`.** `fastboot devices` sees the phone, but `getvar` and `flash` hang,
-  and `fastboot boot <img>` returns `Command not allowed`. So the kernel can't be
-  flashed from the bootloader; it's written from inside Android instead.
+- **Magisk:** on this phone Magisk has to go into the recovery ramdisk (there's no boot
+  ramdisk to patch), which means booting to recovery on every reboot. I didn't get
+  working root that way (the app installed but `/data/adb/magisk` was never created), so
+  I used KernelSU, which compiles into the kernel and skips the ramdisk entirely.
+- **fastboot:** fastboot flashing didn't work for me on this phone, so instead of
+  flashing from the bootloader I wrote the `kernel` partition from inside Android with
+  `dd` (step 3).
 
 ## 1. Bootstrap root (only needed to flash the first time)
 
