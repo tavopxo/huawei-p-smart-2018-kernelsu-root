@@ -1,18 +1,18 @@
-# Rooting the Huawei P Smart 2018 (FIG-LX1 "figo") with KernelSU
+# Rooting the Huawei P Smart 2018 (FIG-LX1) with KernelSU
 
 On-device root for apps (no PC needed) on a Huawei P Smart 2018 running LineageOS 16
 (Android 9). I couldn't root it the usual way with Magisk, so I compiled KernelSU into
 the kernel and wrote it to the `kernel` partition with `dd` from inside Android. This is
-what I did, start to finish.
+a guide on what I did and how you can do it yourself.
 
-Checked on my unit on 2026-12-06: the running kernel reports `CONFIG_KSU=y`, and an app
+Checked on my phone on 2026-12-06: the running kernel reports `CONFIG_KSU=y`, and an app
 on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 
 ## Device
 
 | | |
 |---|---|
-| Model | Huawei P Smart 2018, FIG-LX1 / FIG-L31 ("figo"), Kirin 659 (hi6250) |
+| Model | Huawei P Smart 2018, FIG-LX1/FIG-L31, Kirin 659 (hi6250) |
 | OS | LineageOS 16.0 (`16.0-20210205-NIGHTLY-figo`), Android 9 |
 | Kernel | `4.9.148-lineage-g97a757c` (4.9, non-GKI) |
 | Bootloader | unlocked (`ro.boot.verifiedbootstate = orange`) |
