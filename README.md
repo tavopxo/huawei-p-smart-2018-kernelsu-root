@@ -41,6 +41,15 @@ linked.
    [grant apps](#4-grant-apps-root) →
    [verify](#5-verify)
 
+### Testpoint (figo mainboard)
+
+![figo testpoint location](docs/testpoint.jpg)
+
+The **red circle** marks the test point (a small gold pad). The **red arrow** points to
+the metal shield next to it, which is one of the grounded spots you can short it to: with
+the phone off and unplugged, bridge the circled pad to that metal, then connect USB to
+drop the Kirin into bootrom (USB download) mode for PotatoNV.
+
 ## Why KernelSU and dd (what I ran into)
 
 - **Magisk:** on this phone Magisk has to go into the recovery ramdisk (there's no boot
