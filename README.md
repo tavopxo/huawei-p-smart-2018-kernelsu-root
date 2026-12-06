@@ -65,13 +65,13 @@ make O=out ARCH=arm64 CROSS_COMPILE=$TC HOSTCFLAGS=-fcommon -j"$(nproc)" Image.g
 # -> out/arch/arm64/boot/Image.gz
 ```
 
-Two things that break the build on a current host:
+Build gotcha: **`HOSTCFLAGS=-fcommon` is required.** With gcc 10+ on the host, the
+bundled `scripts/dtc` fails to link with `multiple definition of 'yylloc'` (gcc 10
+defaults to `-fno-common`; the 4.9 dtc predates that).
 
-- **`HOSTCFLAGS=-fcommon` is required.** With gcc 10+ on the host, the bundled
-  `scripts/dtc` fails to link with `multiple definition of 'yylloc'` (gcc 10 defaults
-  to `-fno-common`; the 4.9 dtc predates that).
-- The target toolchain is **gcc 4.9**, which doesn't recognise `-Wno-error=…` flags.
-  If a sub-Makefile passes them (the out-of-tree Wi-Fi driver does), strip them.
+The `kernelsu/Kconfig` and `kernelsu/` lines in `drivers/Kconfig` and `drivers/Makefile`
+are the only kernel-source changes; they are in [`kernelsu-integration.patch`](kernelsu-integration.patch),
+and [`build.sh`](build.sh) runs the whole thing.
 
 ## 3. Repack into the boot image and flash
 
@@ -136,6 +136,22 @@ adb shell 'uname -a'           # 4.9.148-lineage-g97a757c ...
 # a non-allowlisted caller (plain adb shell, uid 2000) has no su. This is expected:
 adb unroot && adb shell 'id; su -c id 2>&1'   # uid=2000, "su: not found"
 ```
+
+## What's in this repo
+
+| Path | What |
+|---|---|
+| `README.md` | this guide |
+| `build.sh` | clones the base kernel + KernelSU and builds `Image.gz` with the exact flags |
+| `kernelsu-integration.patch` | the two `drivers/` lines that wire KernelSU in |
+| `extras/su.c`, `extras/local-root.rc` | a minimal setuid-`su` + permissive-boot alternative to KernelSU (optional, not needed if you use KernelSU) |
+
+## You also need (external, not redistributed here)
+
+- Base kernel: [LineageOS `android_kernel_huawei_hi6250`](https://github.com/LineageOS/android_kernel_huawei_hi6250) (revision `97a757c`, `lineage-16.0`)
+- [KernelSU](https://github.com/tiann/KernelSU) v0.9.5 (kernel side + the manager APK, from its releases)
+- [Magisk](https://github.com/topjohnwu/Magisk/releases) for `magiskboot` (used only to repack the boot image)
+- An AArch64 kernel toolchain (I used `aarch64-linux-android-` gcc 4.9)
 
 ## Verification status
 

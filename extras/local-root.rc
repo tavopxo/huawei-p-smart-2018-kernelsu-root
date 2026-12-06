@@ -1,0 +1,11 @@
+## Injected by root setup — forces SELinux Permissive at every boot
+## (this device's Magisk/ramdisk path is unusable, so root persistence
+## is done directly via a world-executable setuid su + permissive boot)
+on early-init
+    write /sys/fs/selinux/enforce 0
+
+on post-fs
+    write /sys/fs/selinux/enforce 0
+
+on post-fs-data
+    write /sys/fs/selinux/enforce 0
