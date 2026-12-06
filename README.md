@@ -21,19 +21,25 @@ on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 Prerequisites: an unlocked bootloader and a Linux machine with the LineageOS `figo`
 kernel source and an AArch64 toolchain.
 
-## From stock to root (the whole path)
+## The whole path (overview)
 
-This document details the **KernelSU** step. The two before it are standard, so they're
-summarised here rather than reproduced:
+Stock EMUI → unlocked bootloader → LineageOS → KernelSU root. Steps 1 and 2 are
+standard and summarised; the KernelSU part (step 3) is detailed below, each sub-step
+linked.
 
 1. **Unlock the bootloader.** Huawei stopped issuing unlock codes, so I used **PotatoNV
    over the testpoint**: short the testpoint pad on the mainboard to boot into the Kirin
-   bootrom (USB download mode), run PotatoNV on a PC to read the bootloader unlock code,
-   then `fastboot oem unlock <code>`.
-2. **Install LineageOS 16.** Follow the official guide:
-   <https://wiki.lineageos.org/devices/figo/install>. The build running here is
-   `16.0-20210205-NIGHTLY-figo`.
-3. **Root with KernelSU** — the rest of this document.
+   bootrom (USB download mode), run PotatoNV on a PC to read the unlock code, then
+   `fastboot oem unlock <code>`.
+2. **Install LineageOS 16.** Follow the [official LineageOS figo guide](https://wiki.lineageos.org/devices/figo/install).
+   The build running here is `16.0-20210205-NIGHTLY-figo`.
+3. **Root with KernelSU** (details below):
+   [why this way](#why-kernelsu-and-dd-what-i-ran-into) →
+   [bootstrap root](#1-bootstrap-root-only-needed-to-flash-the-first-time) →
+   [build the kernel](#2-build-the-kernelsu-kernel) →
+   [repack + flash](#3-repack-into-the-boot-image-and-flash) →
+   [grant apps](#4-grant-apps-root) →
+   [verify](#5-verify)
 
 ## Why KernelSU and dd (what I ran into)
 
