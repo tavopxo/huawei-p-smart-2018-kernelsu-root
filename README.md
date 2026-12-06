@@ -21,6 +21,20 @@ on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 Prerequisites: an unlocked bootloader and a Linux machine with the LineageOS `figo`
 kernel source and an AArch64 toolchain.
 
+## From stock to root (the whole path)
+
+This document details the **KernelSU** step. The two before it are standard, so they're
+summarised here rather than reproduced:
+
+1. **Unlock the bootloader.** Huawei stopped issuing unlock codes, so I used **PotatoNV
+   over the testpoint**: short the testpoint pad on the mainboard to boot into the Kirin
+   bootrom (USB download mode), run PotatoNV on a PC to read the bootloader unlock code,
+   then `fastboot oem unlock <code>`.
+2. **Install LineageOS 16.** Follow the official guide:
+   <https://wiki.lineageos.org/devices/figo/install>. The build running here is
+   `16.0-20210205-NIGHTLY-figo`.
+3. **Root with KernelSU** — the rest of this document.
+
 ## Why KernelSU and dd (what I ran into)
 
 - **Magisk:** on this phone Magisk has to go into the recovery ramdisk (there's no boot
