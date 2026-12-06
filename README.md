@@ -8,7 +8,10 @@ a guide on what I did and how you can do it yourself.
 Checked on my phone on 2026-12-06: the running kernel reports `CONFIG_KSU=y`, and an app
 on the KernelSU allowlist (Termux) returns `uid=0` from `su`.
 
-## Device
+## Device and end state
+
+What the phone runs **after** all the steps, and what this guide was verified on. You
+start from stock Huawei EMUI 9 and finish here.
 
 | | |
 |---|---|
